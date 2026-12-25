@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing | Signalyzé Solutions — Analytics packages &amp; retainers</title>
+  <meta name="description" content="Transparent pricing for Signalyzé analytics — one-time diagnostics and monthly retainers. Start with a free 2-minute Business Health Check, or book a strategy call." />
+  <link rel="canonical" href="https://signalyzesolutions.com/pricing/" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/favicon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #121923; color: #D1D5DB; line-height: 1.7; overflow-x: hidden; }
+    :root { --navy:#141E2B; --navy-deep:#121923; --teal:#1CA7A2; --teal-glow:rgba(28,167,162,0.3); --gold:#CDA434; --glass-border:rgba(255,255,255,0.08); --glass-bg:rgba(255,255,255,0.03); --text-primary:#F3F4F6; --text-secondary:#9CA3AF; --text-muted:#6B7280; }
+    .nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(18,25,35,0.85); backdrop-filter: blur(20px); border-bottom:1px solid var(--glass-border); }
+    .nav-inner { max-width:1400px; margin:0 auto; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:72px; }
+    .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .nav-logo-icon { width:36px; height:36px; border-radius:8px; object-fit:contain; }
+    .nav-logo-text { font-size:1.1rem; font-weight:600; color:var(--text-primary); letter-spacing:0.5px; }
+    .nav-logo-text span { display:block; font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); font-weight:400; }
+    .nav-links { display:flex; gap:0; list-style:none; flex-wrap:nowrap; }
+    .nav-links a { text-decoration:none; color:var(--text-secondary); font-size:0.78rem; font-weight:500; padding:0.5rem 0.65rem; border-radius:6px; transition:color 0.2s, background 0.2s; white-space:nowrap; }
+    .nav-links a:hover, .nav-links a.active { color:var(--teal); background:rgba(28,167,162,0.08); }
+    .nav-cta { display:inline-flex; align-items:center; gap:6px; padding:0.5rem 1.1rem; background:transparent; border:1.5px solid var(--teal); border-radius:50px; color:var(--teal); font-size:0.78rem; font-weight:600; text-decoration:none; transition:all 0.3s; white-space:nowrap; }
+    .nav-cta:hover { background:var(--teal); color:#fff; box-shadow:0 0 20px var(--teal-glow); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .hamburger span { width:24px; height:2px; background:var(--text-secondary); border-radius:2px; }
+    .section { position:relative; z-index:1; padding:7rem 2rem 3rem; }
+    .section-inner { max-width:1100px; margin:0 auto; }
+    .ph-hero { text-align:center; padding:9rem 2rem 2rem; background: radial-gradient(ellipse at 50% 30%, rgba(28,167,162,0.07) 0%, transparent 60%); }
+    .ph-label { font-size:0.75rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--teal); margin-bottom:1rem; }
+    .ph-hero h1 { font-family:'Playfair Display', serif; font-size:clamp(2.2rem,4.5vw,3.2rem); font-weight:600; color:var(--text-primary); line-height:1.15; margin-bottom:1rem; }
+    .ph-hero p { font-size:clamp(1rem,2vw,1.15rem); color:var(--text-secondary); max-width:660px; margin:0 auto; font-weight:300; }
+    .scan-banner { max-width:760px; margin:2.5rem auto 0; padding:22px; border:1px solid rgba(205,164,52,0.45); border-radius:14px; background:linear-gradient(135deg,rgba(28,167,162,0.09),rgba(205,164,52,0.06)); text-align:center; }
+    .scan-banner .badge { font-size:0.78rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); }
+    .scan-banner .t { font-size:1.15rem; font-weight:800; color:var(--text-primary); margin:7px 0 5px; }
+    .scan-banner p { font-size:0.9rem; color:var(--text-secondary); max-width:560px; margin:0 auto 16px; }
+    .scan-banner a { display:inline-block; background:var(--teal); color:#05231f; font-weight:800; text-decoration:none; padding:12px 26px; border-radius:10px; font-size:0.95rem; }
+    .how-strip { max-width:760px; margin:1.25rem auto 0; padding:14px 18px; border:1px solid rgba(28,167,162,0.25); border-radius:10px; background:rgba(28,167,162,0.04); text-align:center; }
+    .how-strip .k { font-size:0.8rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal); }
+    .how-strip p { font-size:0.9rem; color:var(--text-secondary); margin:6px 0 0; }
+    .divider { margin:3rem 0 1.5rem; text-align:center; font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); position:relative; }
+    .divider::before, .divider::after { content:''; position:absolute; top:50%; width:30%; height:1px; background:var(--glass-border); }
+    .divider::before { left:0; } .divider::after { right:0; }
+    .addon-note { max-width:640px; margin:-0.25rem auto 1rem; text-align:center; color:var(--text-muted); font-size:0.82rem; }
+    .pkg-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:1rem; }
+    .pkg-card { padding:1.6rem 1.4rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:12px; text-align:center; transition:border-color 0.3s, transform 0.3s; display:flex; flex-direction:column; }
+    .pkg-card:hover { border-color:rgba(28,167,162,0.25); transform:translateY(-3px); }
+    .pkg-card.feature { border-color:rgba(28,167,162,0.35); background:rgba(28,167,162,0.05); }
+    .pkg-name { font-size:1rem; font-weight:600; color:var(--text-primary); margin-bottom:0.5rem; }
+    .pkg-price { font-size:1.5rem; color:var(--teal); font-weight:700; margin-bottom:0.5rem; }
+    .pkg-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.55; margin-bottom:1rem; flex-grow:1; }
+    .pkg-addon { font-size:0.76rem; color:var(--gold); margin:0 0 0.9rem; }
+    .cta-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0.7rem 1.2rem; border-radius:50px; font-size:0.85rem; font-weight:700; text-decoration:none; background:var(--teal); color:#fff; border:none; transition:all 0.3s; }
+    .cta-primary:hover { background:#17938f; box-shadow:0 0 20px var(--teal-glow); }
+    .buy-now { display:block; margin-top:0.6rem; font-size:0.78rem; color:var(--text-muted); text-decoration:none; }
+    .buy-now:hover { color:var(--teal); }
+    .tiers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1rem; }
+    .tier-card { padding:2.4rem 2rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:16px; transition:border-color 0.3s, transform 0.3s; display:flex; flex-direction:column; position:relative; }
+    .tier-card:hover { border-color:rgba(28,167,162,0.25); transform:translateY(-4px); }
+    .tier-card.featured { border-color:var(--teal); background:rgba(28,167,162,0.04); }
+    .tier-badge { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--teal); color:#fff; font-size:0.7rem; font-weight:600; padding:4px 16px; border-radius:50px; letter-spacing:1px; text-transform:uppercase; }
+    .tier-name { font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:0.5rem; }
+    .tier-price { font-size:2rem; color:var(--teal); font-weight:700; margin-bottom:0.25rem; }
+    .tier-desc { font-size:0.88rem; color:var(--text-secondary); line-height:1.7; margin:0.75rem 0 1.25rem; }
+    .tier-features { list-style:none; margin-bottom:1.75rem; }
+    .tier-features li { font-size:0.84rem; color:var(--text-muted); padding:0.4rem 0 0.4rem 1.4rem; position:relative; }
+    .tier-features li::before { content:''; position:absolute; left:0; top:0.7rem; width:6px; height:6px; border-radius:50%; background:var(--teal); opacity:0.6; }
+    .faq { max-width:800px; margin:0 auto; }
+    .faq-item { border:1px solid var(--glass-border); border-radius:12px; padding:1.1rem 1.4rem; margin-bottom:0.9rem; background:var(--glass-bg); }
+    .faq-item h4 { font-size:0.98rem; color:var(--text-primary); font-weight:600; margin-bottom:0.4rem; }
+    .faq-item p { font-size:0.88rem; color:var(--text-secondary); line-height:1.6; }
+    .faq-item a { color:var(--teal); text-decoration:none; }
+    .close-cta { text-align:center; padding:4rem 2rem 2rem; }
+    .close-cta h2 { font-family:'Playfair Display', serif; font-size:clamp(1.6rem,3.5vw,2.3rem); color:var(--text-primary); font-weight:600; margin-bottom:1rem; }
+    .btn-primary { display:inline-flex; align-items:center; gap:10px; padding:0.9rem 2.4rem; background:var(--teal); border:none; border-radius:50px; color:#fff; font-size:0.98rem; font-weight:600; text-decoration:none; transition:all 0.3s; }
+    .btn-primary:hover { background:#17938f; box-shadow:0 0 30px var(--teal-glow); transform:translateY(-1px); }
+    .footer { text-align:center; padding:2rem; border-top:1px solid var(--glass-border); }
+    .footer p { font-size:0.75rem; color:var(--text-muted); }
+    .footer-links { margin-top:0.5rem; font-size:0.75rem; }
+    .footer-links a { color:var(--text-muted); text-decoration:none; } .footer-links a:hover { color:var(--teal); }
+    .footer-links .sep { margin:0 0.5rem; opacity:0.4; }
+    @media (max-width:900px){ .nav-links{display:none;} .nav-cta.desktop{display:none;} .hamburger{display:flex;} .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(18,25,35,0.97);backdrop-filter:blur(20px);padding:1rem 2rem 2rem;border-bottom:1px solid var(--glass-border);} .pkg-grid{grid-template-columns:repeat(2,1fr);} .tiers-grid{grid-template-columns:1fr;max-width:450px;margin-left:auto;margin-right:auto;} }
+    @media (max-width:480px){ .pkg-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="/favicon-192.png" alt="Signalyzé" class="nav-logo-icon" />
+        <div class="nav-logo-text">Signalyzé<span>Solutions</span></div>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#what-we-do">What We Do</a></li>
+        <li><a href="/#how-it-works">How It Works</a></li>
+        <li><a href="/pricing/" class="active">Pricing</a></li>
+        <li><a href="/scan" style="color:var(--teal);font-weight:700;">Free Scan</a></li>
+        <li><a href="/#services">Elenivo</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/blog/">Insights</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="/start" class="nav-cta desktop">Book a Strategy Call &rarr;</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="ph-hero">
+    <div class="ph-label">Pricing</div>
+    <h1>Clear scope. Transparent pricing.<br/>Start where it makes sense for you.</h1>
+    <p>Every engagement is built to hand you scored, ranked recommendations you can act on — not a data dump. Begin with a free check, book a call to scope it, or buy a fixed-scope diagnostic outright.</p>
+
+    <div class="scan-banner">
+      <div class="badge">Free &middot; 2 Minutes</div>
+      <div class="t">Not sure where you stand? Start free.</div>
+      <p>Upload your revenue by client and see in two minutes how exposed you are to client-concentration risk — the danger your P&amp;L never flags. No cost, no obligation.</p>
+      <a href="/scan">Run my free scan &rarr;</a>
+    </div>
+
+    <div class="how-strip">
+      <div class="k">How it works</div>
+      <p>Book a call and we confirm scope first, or purchase a fixed-scope diagnostic directly. Either way, most diagnostics are delivered within <strong>5–7 business days</strong> of receiving complete data — your exact timeline is confirmed at kickoff, since it depends on the number and condition of your data sources.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:2rem;">
+    <div class="section-inner">
+      <div class="divider">One-Time Diagnostics</div>
+      <p class="addon-note">Every one-time diagnostic can add a hosted, branded interactive dashboard (+$1,000) at checkout.</p>
+      <div class="pkg-grid">
+        <div class="pkg-card">
+          <div class="pkg-name">Financial Health Scan</div>
+          <div class="pkg-price">$2,500</div>
+          <p class="pkg-desc">Revenue trends, expense analysis, margin health, and cash runway. Scored report + 1-hour walkthrough call.</p>
+          <div class="pkg-addon">+ Optional interactive dashboard</div>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/6oU14m8oJ4tggaaf7l83C0g" target="_blank" rel="noopener" class="buy-now">Prefer to buy now? Get started &rarr;</a>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">Sales Pipeline Audit</div>
+          <div class="pkg-price">$3,000</div>
+          <p class="pkg-desc">CRM deep dive — conversion rates, deal velocity, pipeline coverage, and forecasting. Scorecard + 1-hour walkthrough call.</p>
+          <div class="pkg-addon">+ Optional interactive dashboard</div>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/eVqaEW48tf7UaPQe3h83C0h" target="_blank" rel="noopener" class="buy-now">Prefer to buy now? Get started &rarr;</a>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">Ops Efficiency Review</div>
+          <div class="pkg-price">$3,500</div>
+          <p class="pkg-desc">Process and operations analysis — utilization rates, cost benchmarks, and bottlenecks. Roadmap + 1-hour walkthrough call.</p>
+          <div class="pkg-addon">+ Optional interactive dashboard</div>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/4gM8wO20l4tg1fge3h83C0i" target="_blank" rel="noopener" class="buy-now">Prefer to buy now? Get started &rarr;</a>
+        </div>
+        <div class="pkg-card feature">
+          <div class="pkg-name">Full Business Diagnostic</div>
+          <div class="pkg-price">$5,000</div>
+          <p class="pkg-desc">All three core scans in one comprehensive assessment. Executive report + 1-hour walkthrough + 1-hour strategy session.</p>
+          <div class="pkg-addon">+ Optional interactive dashboard</div>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/6oU4gy6gB3pc1fg6AP83C0m" target="_blank" rel="noopener" class="buy-now">Prefer to buy now? Get started &rarr;</a>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">Hospitality — Operational Yield</div>
+          <div class="pkg-price">$4,500</div>
+          <p class="pkg-desc">Occupancy, ADR &amp; RevPAR, cancellation/no-show exposure, and labor-to-revenue efficiency. Scored report + call.</p>
+          <div class="pkg-addon">+ Optional interactive dashboard</div>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/dRmeVceN73pce22bV983C0j" target="_blank" rel="noopener" class="buy-now">Prefer to buy now? Get started &rarr;</a>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">Healthcare — Patient Flow</div>
+          <div class="pkg-price">$4,500</div>
+          <p class="pkg-desc">Throughput and length-of-stay, wait times and bed utilization, no-show rate and slot recovery. Scored report + call.</p>
+          <div class="pkg-addon">+ Optional interactive dashboard</div>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/aFa28qcEZ2l85vwcZd83C0k" target="_blank" rel="noopener" class="buy-now">Prefer to buy now? Get started &rarr;</a>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">Logistics — Route &amp; Inventory</div>
+          <div class="pkg-price">$4,500</div>
+          <p class="pkg-desc">On-time rate and cost per delivery/mile, inventory turnover, stockout risk and reorder signals. Scored report + call.</p>
+          <div class="pkg-addon">+ Optional interactive dashboard</div>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/3cIdR834p1h4aPQaR583C0l" target="_blank" rel="noopener" class="buy-now">Prefer to buy now? Get started &rarr;</a>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-top:3.5rem;">Monthly Retainers</div>
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div class="tier-name">Starter</div>
+          <div class="tier-price">$1,500<span style="font-size:0.9rem;font-weight:400;color:var(--text-muted);">/mo</span></div>
+          <p class="tier-desc">Monthly refreshed AI diagnostic — updated scored report, prioritized recommendations, and industry benchmarking, plus 1 consultation call.</p>
+          <ul class="tier-features">
+            <li>Monthly refreshed AI diagnostic</li>
+            <li>Prioritized, scored recommendations</li>
+            <li>1 consultation call per month</li>
+            <li>Actionable recommendations summary</li>
+          </ul>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/cNibJ048t8Jwe22f7l83C0n" target="_blank" rel="noopener" class="buy-now">Prefer to subscribe now? &rarr;</a>
+        </div>
+        <div class="tier-card featured">
+          <div class="tier-badge">Most Popular</div>
+          <div class="tier-name">Growth</div>
+          <div class="tier-price">$2,750<span style="font-size:0.9rem;font-weight:400;color:var(--text-muted);">/mo</span></div>
+          <p class="tier-desc">Bi-weekly refreshed diagnostics, a hosted interactive dashboard, longitudinal KPI tracking, and 2 consultation calls per month.</p>
+          <ul class="tier-features">
+            <li>Bi-weekly AI-generated reports</li>
+            <li>Custom dashboards and visualizations</li>
+            <li>Longitudinal KPI &amp; health tracking</li>
+            <li>2 consultation calls per month</li>
+          </ul>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/9B68wOeN7cZM2jk4sH83C0o" target="_blank" rel="noopener" class="buy-now">Prefer to subscribe now? &rarr;</a>
+        </div>
+        <div class="tier-card">
+          <div class="tier-name">Premium</div>
+          <div class="tier-price">$4,500<span style="font-size:0.9rem;font-weight:400;color:var(--text-muted);">/mo</span></div>
+          <p class="tier-desc">Weekly AI reports, full dashboard suite, predictive insights, automated alerts, and unlimited consultations.</p>
+          <ul class="tier-features">
+            <li>Weekly AI-generated reports</li>
+            <li>Full dashboard suite with predictive insights</li>
+            <li>Automated alerts and anomaly detection</li>
+            <li>Unlimited consultation calls</li>
+          </ul>
+          <a href="/start" class="cta-primary">Book a strategy call &rarr;</a>
+          <a href="https://buy.stripe.com/4gMdR85cxcZMaPQ0cr83C0p" target="_blank" rel="noopener" class="buy-now">Prefer to subscribe now? &rarr;</a>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-top:3.5rem;">Looking for decision infrastructure?</div>
+      <p style="text-align:center;max-width:620px;margin:0 auto 1.25rem;color:var(--text-secondary);font-size:0.95rem;">Elenivo — our seven-dimension decision engine that returns scored, ranked recommendations — is offered by application on select engagements. Pricing is scoped on a call.</p>
+      <div style="text-align:center;"><a href="/elenivo-feature.html" class="cta-primary" style="padding:0.8rem 2rem;">See what Elenivo does &rarr;</a></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem;">
+    <div class="section-inner">
+      <div class="divider">Questions</div>
+      <div class="faq">
+        <div class="faq-item"><h4>Do I have to book a call to buy?</h4><p>No. Book a call if you'd like us to confirm scope and fit first — recommended for most engagements — or purchase a fixed-scope diagnostic directly and we'll schedule a brief kickoff to collect your data.</p></div>
+        <div class="faq-item"><h4>How fast will I get my deliverable?</h4><p>Most diagnostics are delivered within <strong>5–7 business days</strong> of receiving complete data. Your exact timeline is confirmed at kickoff, since it depends on the number and condition of your data sources. Retainers run on a monthly, bi-weekly, or weekly refresh depending on tier.</p></div>
+        <div class="faq-item"><h4>What's actually in the report?</h4><p>Clear findings, the key metrics behind them, and prioritized, ranked recommendations you can act on — formatted for leadership, not a raw data dump. Every diagnostic includes a walkthrough call.</p></div>
+        <div class="faq-item"><h4>Can I add an interactive dashboard?</h4><p>Yes — any one-time diagnostic can add a hosted, branded interactive dashboard for +$1,000 at checkout. Retainers from Growth up include one.</p></div>
+        <div class="faq-item"><h4>I'm not sure which one I need.</h4><p>Start with the <a href="/scan">free 2-minute Business Health Check</a>, or <a href="/start">book a strategy call</a> and we'll point you to the right fit — no pressure to buy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="close-cta">
+    <h2>Not sure where to start?</h2>
+    <a href="/start" class="btn-primary">Book a strategy call &rarr;</a>
+    <p style="margin-top:1rem;"><a href="/scan" style="color:var(--teal);text-decoration:none;font-weight:600;">Or run the free 2-minute scan first &rarr;</a></p>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Signalyzé Solutions LLC. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/privacy-policy.html">Privacy Policy</a><span class="sep">|</span>
+      <a href="/terms-of-service.html">Terms of Service</a><span class="sep">|</span>
+      <a href="/security.html">Security</a>
+    </div>
+  </footer>
+
+  <script>
+    var h=document.getElementById('hamburger'), l=document.getElementById('nav-links');
+    if(h&&l){ h.addEventListener('click', function(){ l.classList.toggle('open'); }); }
+  </script>
+</body>
+</html>

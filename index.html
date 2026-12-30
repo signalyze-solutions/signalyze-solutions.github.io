@@ -57,7 +57,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    section[id], [id="hero"] { scroll-margin-top: 92px; }
     body {
       font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #121923;
@@ -101,10 +102,10 @@
     }
     .nav-logo-text { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
     .nav-logo-text span { display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); font-weight: 400; }
-    .nav-links { display: flex; gap: 0; list-style: none; flex-wrap: nowrap; }
+    .nav-links { display: flex; gap: 6px; list-style: none; flex-wrap: nowrap; }
     .nav-links a {
       text-decoration: none; color: var(--text-secondary); font-size: 0.78rem; font-weight: 500;
-      padding: 0.5rem 0.65rem; border-radius: 6px; transition: color 0.2s, background 0.2s; letter-spacing: 0.1px;
+      padding: 0.5rem 0.6rem; border-radius: 6px; transition: color 0.2s, background 0.2s; letter-spacing: 0.1px;
       white-space: nowrap;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--teal); background: rgba(28, 167, 162, 0.08); }
@@ -117,6 +118,8 @@
     }
     .lang-btn:hover { color: var(--text-secondary); border-color: var(--glass-border); }
     .lang-btn.active { color: var(--teal); border-color: var(--teal); background: rgba(28, 167, 162, 0.08); }
+    .proof-chip { border: 1px solid rgba(205,164,52,0.5); background: rgba(205,164,52,0.08); color: var(--text-secondary); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; padding: 7px 15px; border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 600px) { .proof-chip { font-size: 0.72rem; padding: 6px 11px; } }
     .nav-cta {
       display: inline-flex; align-items: center; gap: 6px; padding: 0.5rem 1.1rem;
       background: transparent; border: 1.5px solid var(--teal); border-radius: 50px;
@@ -367,13 +370,12 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#what-we-do" data-i18n="nav.whatWeDo">What We Do</a></li>
         <li><a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a></li>
+        <li><a href="#proof" data-i18n="nav.proof">Our Rigor</a></li>
         <li><a href="#analytics" data-i18n="nav.analytics">Analytics</a></li>
-        <li><a href="/pricing/" data-i18n="nav.pricing">Pricing</a></li>
         <li><a href="/scan" data-i18n="nav.scan" style="color:var(--teal,#1CA7A2);font-weight:700;">Free Scan</a></li>
         <li><a href="#services" data-i18n="nav.services">Elenivo</a></li>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="blog/" data-i18n="nav.insights">Insights</a></li>
-        <li><a href="#tools" data-i18n="nav.tools">Tools</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav-right">
@@ -408,29 +410,6 @@
   <div class="tagline-bar">
     <p data-i18n="tagline">Analyze &nbsp;&bull;&nbsp; Certify &nbsp;&bull;&nbsp; Simplify</p>
   </div>
-
-  <!-- What We Do -->
-  <!-- Explainer video -->
-  <section class="section" style="padding-top:1rem;padding-bottom:1.5rem;">
-    <div class="section-inner fade-up" style="max-width:860px;text-align:center;">
-      <div class="section-label" data-i18n="video.label">See it in 35 seconds</div>
-      <div class="section-title" style="font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1.25rem;" data-i18n="video.sub">How Signalyz&eacute; turns your business data into decisions.</div>
-      <div style="position:relative;width:100%;max-width:800px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--glass-border);box-shadow:0 10px 40px rgba(0,0,0,0.35);background:#0b1220;">
-        <video controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1220;">
-          <source src="https://fzcpakoaaqxzeiqwflvm.supabase.co/storage/v1/object/public/brand-assets/site/explainer-16x9-v8.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </section>
-
-  <!-- Proof / credibility -->
-  <section class="section" id="proof" style="padding-top:3.5rem;padding-bottom:1rem;">
-    <div class="section-inner fade-up" style="text-align:center;">
-      <div class="section-label" data-i18n="proof.label">Enterprise-grade rigor</div>
-      <p style="max-width:740px;margin:0 auto 1.25rem;color:var(--text-secondary);font-size:1.02rem;line-height:1.8;" data-i18n="proof.text">The same discipline built in regulated, high-stakes industries &mdash; aerospace &amp; defense under AS9100 / ISO 9001 on Department of Defense contracts, energy, government, and institutional real estate &mdash; now applied to Central Florida businesses. Six industries, a seven-dimension evaluation method, analysis that is signed and reproducible.</p>
-      <a href="/sample-diagnostic/" class="portfolio-link" data-i18n="proof.cta">See a sample diagnostic &rarr;</a>
-    </div>
-  </section>
 
   <section class="section" id="what-we-do">
     <div class="section-inner fade-up">
@@ -475,6 +454,19 @@
     </div>
   </section>
 
+  <!-- Explainer video -->
+  <section class="section" style="padding-top:1rem;padding-bottom:1.5rem;">
+    <div class="section-inner fade-up" style="max-width:860px;text-align:center;">
+      <div class="section-label" data-i18n="video.label">See it in 35 seconds</div>
+      <div class="section-title" style="font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1.25rem;" data-i18n="video.sub">How Signalyz&eacute; turns your business data into decisions.</div>
+      <div style="position:relative;width:100%;max-width:800px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--glass-border);box-shadow:0 10px 40px rgba(0,0,0,0.35);background:#0b1220;">
+        <video controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1220;">
+          <source src="https://fzcpakoaaqxzeiqwflvm.supabase.co/storage/v1/object/public/brand-assets/site/explainer-16x9-v8.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
   <!-- How It Works -->
   <section class="section how-bg" id="how-it-works">
     <div class="section-inner fade-up">
@@ -487,6 +479,28 @@
         <div class="step-card"><div class="step-number">02</div><h3 data-i18n="how.s2t">We Analyze</h3><p data-i18n="how.s2p">Our analytics layer surfaces trends, risks, and opportunities across your revenue, margins, pipeline, and operations.</p></div>
         <div class="step-card"><div class="step-number">03</div><h3 data-i18n="how.s3t">You Receive Clarity</h3><p data-i18n="how.s3p">Executive-ready reports with clear findings, key metrics, and prioritized actions — not raw data dumps.</p></div>
         <div class="step-card"><div class="step-number">04</div><h3 data-i18n="how.s4t">We Stay With You</h3><p data-i18n="how.s4p">Ongoing retainers keep your analytics sharp. As decisions grow in complexity, our infrastructure grows with you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Rigor (credibility + data security) -->
+  <section class="section" id="proof" style="padding-top:4.5rem;padding-bottom:3.25rem;border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);background:linear-gradient(135deg,rgba(28,167,162,0.05),rgba(205,164,52,0.04));">
+    <div class="section-inner fade-up" style="text-align:center;max-width:880px;">
+      <div class="section-label" data-i18n="proof.label" style="color:var(--gold,#CDA434);">Enterprise-grade rigor</div>
+      <div class="section-title" data-i18n="proof.title" style="margin:0.5rem auto 1rem;max-width:740px;">Built to a standard most firms never touch.</div>
+      <p style="max-width:760px;margin:0 auto 1.4rem;color:var(--text-secondary);font-size:1.05rem;line-height:1.8;" data-i18n="proof.text">The same discipline built in regulated, high-stakes industries &mdash; aerospace &amp; defense under AS9100 / ISO 9001 on Department of Defense contracts, energy, government, and institutional real estate &mdash; now applied to Central Florida businesses. Six industries, a seven-dimension evaluation method, analysis that is signed and reproducible.</p>
+      <div class="proof-chips" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 1.6rem;max-width:720px;">
+        <span class="proof-chip">AS9100 / ISO 9001</span>
+        <span class="proof-chip">DoD contracts</span>
+        <span class="proof-chip">6 industries served</span>
+        <span class="proof-chip">7-dimension method</span>
+        <span class="proof-chip">Signed &amp; reproducible</span>
+      </div>
+      <a href="/sample-diagnostic/" class="btn-primary" data-i18n="proof.cta" style="display:inline-block;">See a sample diagnostic &rarr;</a>
+      <div style="margin:2.25rem auto 0;max-width:760px;padding:16px 22px;border:1px solid rgba(28,167,162,0.3);border-radius:12px;background:rgba(28,167,162,0.05);display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;">
+        <div style="font-size:0.78rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:var(--teal,#1CA7A2);white-space:nowrap;" data-i18n="trust.label">&#128274; Your data, protected</div>
+        <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);flex:1 1 420px;" data-i18n="trust.text">Encrypted in transit and at rest (AES-256 &middot; TLS 1.2+), isolated to your engagement, and your raw files are parsed and never stored &mdash; never used to train any AI model.</p>
+        <a href="security.html" style="color:var(--teal,#1CA7A2);text-decoration:none;font-weight:600;font-size:0.85rem;white-space:nowrap;" data-i18n="trust.cta">Our security approach &rarr;</a>
       </div>
     </div>
   </section>
@@ -509,7 +523,7 @@
 
       <div style="max-width:720px;margin:1.25rem auto 0;padding:14px 18px;border:1px solid rgba(28,167,162,0.25);border-radius:10px;background:rgba(28,167,162,0.04);text-align:center;">
         <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--teal,#1CA7A2);">How it works</div>
-        <p style="margin:6px 0 0;font-size:0.9rem;color:var(--text-secondary);">Purchasing books your engagement. We schedule a brief kickoff to confirm scope and collect your data — most diagnostics are delivered within <strong>5–7 business days</strong> of receiving complete data, with your exact timeline confirmed at kickoff.</p>
+        <p style="margin:6px 0 0;font-size:0.9rem;color:var(--text-secondary);">Start with a short call. We scope your engagement — the questions that matter, the data we need, and the timeline — then get to work. Most diagnostics land within <strong>5–7 business days</strong> of receiving complete data, with your exact timeline confirmed at kickoff.</p>
       </div>
 
       <div style="max-width:760px;margin:1.75rem auto 0;padding:18px 22px;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-bg);">
@@ -529,13 +543,11 @@
           <div class="pkg-name" data-i18n="ana.oneTimeT">One-time diagnostics</div>
           <div class="pkg-price" style="font-size:1.15rem;">from $2,500</div>
           <p class="pkg-desc" data-i18n="ana.oneTimeD">A fixed-scope deep dive &mdash; financial health, sales pipeline, ops efficiency, or an industry-specific review &mdash; delivered as a scored, ranked report with a walkthrough call.</p>
-          <a href="/pricing/" class="tier-cta outline" data-i18n="ana.seePricing">See packages &amp; pricing &rarr;</a>
         </div>
         <div class="analytics-package-card" style="text-align:left;">
           <div class="pkg-name" data-i18n="ana.retT">Monthly retainers</div>
           <div class="pkg-price" style="font-size:1.15rem;">from $1,500<span style="font-size:0.9rem;color:var(--text-muted);font-weight:400;">/mo</span></div>
           <p class="pkg-desc" data-i18n="ana.retD">Refreshed diagnostics, dashboards, and ongoing consultation that keep your numbers sharp as decisions grow in complexity.</p>
-          <a href="/pricing/" class="tier-cta outline" data-i18n="ana.seePricing">See packages &amp; pricing &rarr;</a>
         </div>
       </div>
       <div style="text-align:center;margin-top:1.75rem;">
@@ -590,96 +602,8 @@
     </div>
   </section>
 
-  <!-- Transition -->
-  <div class="transition-section">
-    <h2 data-i18n="trans.title">As decisions grow in complexity,<br/>so should the system supporting them.</h2>
-    <p data-i18n="trans.sub">Wealth Builder is the foundation.<br/>What comes next is strategic clarity.</p>
-  </div>
-
-  <!-- Tools -->
-  <section class="section" id="tools">
-    <div class="section-inner fade-up">
-      <div style="text-align:center;">
-        <div class="section-label" data-i18n="tools.label">Tools</div>
-        <div class="section-title" data-i18n="tools.title">Wealth Builder Systems</div>
-        <p style="max-width:550px; margin:0 auto; color:var(--text-secondary); font-size:0.95rem;" data-i18n="tools.sub">Structured financial clarity for individuals seeking control and discipline.</p>
-      </div>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <div class="tool-badge lite" data-i18n="tools.liteBadge">Lite Edition</div>
-          <div class="tool-title">Wealth Builder Lite</div>
-          <div class="tool-price" data-i18n="tools.litePrice">$11.99 — one-time purchase</div>
-          <p class="tool-desc" data-i18n="tools.liteDesc">A structured bi-weekly budgeting system designed to bring clarity and control to your cash flow.</p>
-          <ul class="tool-features">
-            <li data-i18n="tools.lf1">Bi-weekly income and expense tracking</li>
-            <li data-i18n="tools.lf2">Clear cash flow dashboard</li>
-            <li data-i18n="tools.lf3">Savings and goal alignment tracking</li>
-            <li data-i18n="tools.lf4">Guided, structured input system</li>
-            <li data-i18n="tools.lf5">Optimized for Microsoft Excel</li>
-          </ul>
-          <a href="https://buy.stripe.com/eVq5kC5cxcZM3no3oD83C04" target="_blank" class="tool-cta" data-i18n="tools.liteCta">Get Wealth Builder Lite &rarr;</a>
-        </div>
-        <div class="tool-card">
-          <div class="tool-badge pro" data-i18n="tools.proBadge">Pro Edition</div>
-          <div class="tool-title">Wealth Builder Pro</div>
-          <div class="tool-price" data-i18n="tools.proPrice">$29.99 — one-time purchase</div>
-          <p class="tool-desc" data-i18n="tools.proDesc">An expanded financial management system for deeper visibility and long-term wealth alignment.</p>
-          <ul class="tool-features">
-            <li data-i18n="tools.pf1">Advanced financial tracking framework</li>
-            <li data-i18n="tools.pf2">Enhanced dashboard with deeper visibility</li>
-            <li data-i18n="tools.pf3">Goal planning and long-term projections</li>
-            <li data-i18n="tools.pf4">Structured financial health indicators</li>
-            <li data-i18n="tools.pf5">Built for strategic money management</li>
-          </ul>
-          <a href="https://buy.stripe.com/cNi4gy8oJ9NA3no1gv83C05" target="_blank" class="tool-cta" data-i18n="tools.proCta">Upgrade to Pro &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Spacer before Contact -->
   <div style="height: 4rem;"></div>
-
-  <!-- Data security trust strip -->
-  <section class="section" style="padding-top:1rem;padding-bottom:1rem;">
-    <div class="section-inner fade-up" style="max-width:880px;">
-      <div style="padding:16px 22px;border:1px solid rgba(28,167,162,0.25);border-radius:12px;background:rgba(28,167,162,0.04);display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;">
-        <div style="font-size:0.78rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:var(--teal,#1CA7A2);white-space:nowrap;" data-i18n="trust.label">&#128274; Your data, protected</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);flex:1 1 440px;" data-i18n="trust.text">Encrypted in transit and at rest (AES-256 &middot; TLS 1.2+), isolated to your engagement, and your raw files are parsed and never stored &mdash; never used to train any AI model.</p>
-        <a href="security.html" style="color:var(--teal,#1CA7A2);text-decoration:none;font-weight:600;font-size:0.85rem;white-space:nowrap;" data-i18n="trust.cta">Our security approach &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq" style="padding-top:2rem;padding-bottom:1rem;">
-    <div class="section-inner fade-up" style="max-width:800px;">
-      <div class="section-label" style="text-align:center;" data-i18n="faq.label">Questions</div>
-      <div class="section-title" style="text-align:center;font-size:clamp(1.5rem,3vw,2rem);margin-bottom:1.5rem;" data-i18n="faq.title">Answers before you commit.</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <details style="border:1px solid var(--glass-border);border-radius:12px;padding:2px 18px;background:var(--glass-bg);">
-          <summary style="cursor:pointer;padding:14px 0;font-weight:600;color:var(--text-primary);font-size:0.98rem;" data-i18n="faq.q1">Do I have to book a call to buy?</summary>
-          <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.9rem;line-height:1.6;" data-i18n="faq.a1">No. Book a call to confirm scope and fit &mdash; recommended for most &mdash; or purchase a fixed-scope diagnostic directly, and we&rsquo;ll schedule a brief kickoff to collect your data.</p>
-        </details>
-        <details style="border:1px solid var(--glass-border);border-radius:12px;padding:2px 18px;background:var(--glass-bg);">
-          <summary style="cursor:pointer;padding:14px 0;font-weight:600;color:var(--text-primary);font-size:0.98rem;" data-i18n="faq.q2">How fast will I get my results?</summary>
-          <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.9rem;line-height:1.6;" data-i18n="faq.a2">Most diagnostics are delivered within 5&ndash;7 business days of receiving complete data. Your exact timeline is confirmed at kickoff, since it depends on the number and condition of your data sources.</p>
-        </details>
-        <details style="border:1px solid var(--glass-border);border-radius:12px;padding:2px 18px;background:var(--glass-bg);">
-          <summary style="cursor:pointer;padding:14px 0;font-weight:600;color:var(--text-primary);font-size:0.98rem;" data-i18n="faq.q3">Is my business data safe?</summary>
-          <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.9rem;line-height:1.6;" data-i18n="faq.a3">Yes. Everything is encrypted in transit and at rest, isolated to your engagement, and your raw files are never stored or used to train any AI model.</p>
-        </details>
-        <details style="border:1px solid var(--glass-border);border-radius:12px;padding:2px 18px;background:var(--glass-bg);">
-          <summary style="cursor:pointer;padding:14px 0;font-weight:600;color:var(--text-primary);font-size:0.98rem;" data-i18n="faq.q4">What do I actually get?</summary>
-          <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.9rem;line-height:1.6;" data-i18n="faq.a4">Clear findings, the key metrics behind them, and a scored, ranked list of recommendations you can act on &mdash; formatted for leadership, not a raw data dump. Every diagnostic includes a walkthrough call.</p>
-        </details>
-        <details style="border:1px solid var(--glass-border);border-radius:12px;padding:2px 18px;background:var(--glass-bg);">
-          <summary style="cursor:pointer;padding:14px 0;font-weight:600;color:var(--text-primary);font-size:0.98rem;" data-i18n="faq.q5">I&rsquo;m not sure which one I need.</summary>
-          <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.9rem;line-height:1.6;" data-i18n="faq.a5">Start with the free 2-minute Business Health Check, or book a call and we&rsquo;ll point you to the right fit &mdash; no pressure.</p>
-        </details>
-      </div>
-    </div>
-  </section>
 
   <!-- Contact -->
   <section class="contact-section" id="contact">
@@ -704,6 +628,8 @@
       <a href="terms-of-service.html" data-i18n="footer.terms">Terms of Service</a>
       <span class="sep">|</span>
       <a href="security.html">Security</a>
+      <span class="sep">|</span>
+      <a href="/faq/">FAQ</a>
     </p>
   </footer>
 
@@ -802,16 +728,29 @@
   Object.assign(T.fr, {"nav.pricing": "Tarifs", "ana.sumLabel": "Comment Travailler", "ana.oneTimeT": "Diagnostics ponctuels", "ana.oneTimeD": "Une analyse approfondie à périmètre défini &mdash; santé financière, pipeline commercial, efficacité opérationnelle ou revue sectorielle &mdash; livrée sous forme de rapport noté et hiérarchisé avec un appel de présentation.", "ana.retT": "Forfaits mensuels", "ana.retD": "Diagnostics actualisés, tableaux de bord et conseil continu qui gardent vos chiffres nets à mesure que les décisions se complexifient.", "ana.seePricing": "Voir les offres et tarifs &rarr;", "ana.scopeCta": "Réserver un appel pour cadrer le projet &rarr;", "ana.scopeNote": "Vous ne savez pas lequel choisir, ou vous avez des données plus volumineuses ou désordonnées ? Réservez un appel de 20 minutes et nous cadrons le projet &mdash; sans frais.", "ana.bookCta": "Réserver un appel stratégique &rarr;", "proof.label": "Rigueur de niveau entreprise", "proof.text": "La même rigueur forgée dans des secteurs réglementés et à enjeux élevés &mdash; aérospatiale et défense sous AS9100 / ISO 9001 sur des contrats du Département de la Défense, énergie, secteur public et immobilier institutionnel &mdash; désormais appliquée aux entreprises de la Floride centrale. Six secteurs, une méthode d'évaluation à sept dimensions, une analyse signée et reproductible.", "proof.cta": "Voir un diagnostic type &rarr;", "contact.scan": "Ou lancez le scan gratuit de 2 minutes &rarr;"});
   Object.assign(T.zh, {"nav.pricing": "价格", "ana.sumLabel": "合作方式", "ana.oneTimeT": "一次性诊断", "ana.oneTimeD": "范围固定的深度分析——财务健康、销售管道、运营效率或特定行业审查——以评分、排序的报告加一次讲解电话的形式交付。", "ana.retT": "月度服务", "ana.retD": "持续更新的诊断、仪表板和持续顾问，在决策日益复杂时保持您的数据清晰。", "ana.seePricing": "查看套餐与价格 &rarr;", "ana.scopeCta": "预约通话以确定范围 &rarr;", "ana.scopeNote": "不确定哪个合适，或数据量更大、更杂乱？预约20分钟通话，我们帮您确定范围&mdash;&mdash;免费。", "ana.bookCta": "预约战略通话 &rarr;", "proof.label": "企业级的严谨", "proof.text": "这份严谨源自受监管的高风险行业——按 AS9100 / ISO 9001 标准、服务于美国国防部合同的航空航天与国防，以及能源、政府和机构房地产——如今应用于佛罗里达州中部的企业。六个行业，七维度评估方法，经过签名且可复现的分析。", "proof.cta": "查看诊断样本 &rarr;", "contact.scan": "或进行免费 2 分钟扫描 &rarr;"});
 
+  Object.assign(T.en, {"nav.proof":"Our Rigor","proof.title":"Built to a standard most firms never touch."});
+  Object.assign(T.es, {"nav.proof":"Nuestro Rigor","proof.title":"Construido con un estándar que pocas firmas alcanzan."});
+  Object.assign(T.fr, {"nav.proof":"Notre Rigueur","proof.title":"Une rigueur que peu de cabinets atteignent."});
+  Object.assign(T.zh, {"nav.proof":"我们的严谨","proof.title":"达到多数公司从未触及的标准。"});
+
   let currentLang = 'en';
+
+  // Capture each element's original (English) markup ONCE, so switching languages
+  // can always fall back cleanly instead of leaving stale text from a prior language.
+  const i18nOriginal = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    i18nOriginal[el.getAttribute('data-i18n')] = el.innerHTML;
+  });
 
   function setLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      if (T[lang] && T[lang][key]) {
-        el.innerHTML = T[lang][key];
-      }
+      // target language → English → original markup. Guarantees no language bleed
+      // (e.g. Spanish text left behind when a key is missing in French/Chinese).
+      const val = (T[lang] && T[lang][key]) || (T.en && T.en[key]) || i18nOriginal[key];
+      if (val != null) el.innerHTML = val;
     });
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
@@ -928,15 +867,6 @@
     });
   }, { threshold: 0.08 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-  </script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"Do I have to book a call to buy?","acceptedAnswer":{"@type":"Answer","text":"No. Book a call to confirm scope and fit — recommended for most — or purchase a fixed-scope diagnostic directly, and we'll schedule a brief kickoff to collect your data."}},
-    {"@type":"Question","name":"How fast will I get my results?","acceptedAnswer":{"@type":"Answer","text":"Most diagnostics are delivered within 5–7 business days of receiving complete data. Your exact timeline is confirmed at kickoff, since it depends on the number and condition of your data sources."}},
-    {"@type":"Question","name":"Is my business data safe?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything is encrypted in transit and at rest, isolated to your engagement, and your raw files are never stored or used to train any AI model."}},
-    {"@type":"Question","name":"What do I actually get?","acceptedAnswer":{"@type":"Answer","text":"Clear findings, the key metrics behind them, and a scored, ranked list of recommendations you can act on — formatted for leadership, not a raw data dump. Every diagnostic includes a walkthrough call."}},
-    {"@type":"Question","name":"I'm not sure which one I need.","acceptedAnswer":{"@type":"Answer","text":"Start with the free 2-minute Business Health Check, or book a call and we'll point you to the right fit — no pressure."}}
-  ]}
   </script>
 </body>
 </html>

@@ -100,7 +100,6 @@
         <li><a href="/#services">Elenivo</a></li>
         <li><a href="/#about">About</a></li>
         <li><a href="/blog/" class="active">Insights</a></li>
-        <li><a href="/#tools">Tools</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
@@ -172,7 +171,7 @@
 "zh":{"nav.whatWeDo":"服务内容","nav.howItWorks":"工作流程","nav.analytics":"数据分析","nav.services":"Elenivo","nav.about":"关于我们","nav.insights":"见解","nav.tools":"工具","nav.contact":"联系我们","nav.cta":"预约战略咨询 &rarr;","blog.label":"见解","blog.title":"决策智能，实践中。","blog.sub":"为创始人和领导团队提供的实战笔记，关于如何清晰地将数据转化为高风险决策——Signalyze Solutions 如何通过 Elenivo 提供决策智能。","footer.privacy":"隐私政策","footer.terms":"服务条款","blog.security":"安全","blog.copy":"© 2026 Signalyze Solutions LLC. 版权所有。","blog.back":"← 所有见解","blog.ctaTitle":"面临高风险决策？","blog.ctaSub":"了解决策智能应用于您的业务时的样子。"}
 };
     function blogSetLang(l){ var d=BT[l]; if(!d){ return; } try{ localStorage.setItem('signalyze-lang', l); }catch(e){}
-      var nk=["nav.whatWeDo","nav.howItWorks","nav.analytics","nav.services","nav.about","nav.insights","nav.tools","nav.contact"];
+      var nk=["nav.whatWeDo","nav.howItWorks","nav.analytics","nav.services","nav.about","nav.insights","nav.contact"];
       document.querySelectorAll(".nav-links a").forEach(function(a,i){ if(d[nk[i]]) a.innerHTML=d[nk[i]]; });
       function S(sel,key,html){ var e=document.querySelector(sel); if(e&&d[key]!=null){ if(html){e.innerHTML=d[key];}else{e.textContent=d[key];} } }
       S(".nav-cta","nav.cta",true); S(".section-label","blog.label",false); S(".hero h1","blog.title",false); S(".hero p","blog.sub",true);

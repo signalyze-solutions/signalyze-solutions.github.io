@@ -57,8 +57,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 78px; }
-    section[id], [id="hero"] { scroll-margin-top: 78px; }
+    /* Single anchor offset only (nav is ~73px). Do NOT also set scroll-margin-top on
+       sections — the two stack and push every section ~2x too far down. */
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #121923;
@@ -94,6 +95,7 @@
     .nav-inner {
       max-width: 1400px; margin: 0 auto; padding: 0 2rem;
       display: flex; align-items: center; justify-content: space-between; height: 72px;
+      column-gap: clamp(0.75rem, 1.6vw, 2rem);
     }
     .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .nav-logo-icon {
@@ -102,10 +104,10 @@
     }
     .nav-logo-text { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
     .nav-logo-text span { display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); font-weight: 400; }
-    .nav-links { display: flex; gap: 6px; list-style: none; flex-wrap: nowrap; }
+    .nav-links { display: flex; gap: clamp(0px, 0.3vw, 6px); list-style: none; flex-wrap: nowrap; }
     .nav-links a {
-      text-decoration: none; color: var(--text-secondary); font-size: 0.78rem; font-weight: 500;
-      padding: 0.5rem 0.6rem; border-radius: 6px; transition: color 0.2s, background 0.2s; letter-spacing: 0.1px;
+      text-decoration: none; color: var(--text-secondary); font-size: clamp(0.7rem, 0.45rem + 0.5vw, 0.82rem); font-weight: 500;
+      padding: 0.5rem clamp(0.3rem, 0.5vw, 0.6rem); border-radius: 6px; transition: color 0.2s, background 0.2s; letter-spacing: 0.1px;
       white-space: nowrap;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--teal); background: rgba(28, 167, 162, 0.08); }
@@ -250,16 +252,13 @@
     .footer-links a:hover { color: var(--teal); }
     .footer-links .sep { margin: 0 0.5rem; opacity: 0.4; }
     /* ── Responsive ─────────────────────────── */
-    /* Compact the desktop nav on in-between widths (small laptops / large tablets)
-       so longer languages (FR/ZH) never overflow (verified fits FR at 1366 & 1440) */
-    @media (min-width: 1201px) and (max-width: 1400px) {
-      .nav-inner { padding: 0 1.5rem; }
-      .nav-links { gap: 2px; }
-      .nav-links a { padding: 0.5rem 0.5rem; font-size: 0.75rem; }
-      .nav-right { gap: 0.5rem; }
-      .lang-btn { padding: 3px 7px; font-size: 0.68rem; }
-      .nav-cta { padding: 0.5rem 0.95rem; font-size: 0.74rem; }
-    }
+    /* Content-aware collapse: JS adds .navcollapse when the inline nav doesn't fit
+       (e.g. longer languages on mid-width screens) → switch to the hamburger menu. */
+    .nav.navcollapse .nav-links:not(.open) { display: none; }
+    .nav.navcollapse .nav-cta.desktop { display: none; }
+    .nav.navcollapse .hamburger { display: flex; }
+    .nav.navcollapse .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: rgba(18, 25, 35, 0.97); backdrop-filter: blur(20px); padding: 1rem 2rem 2rem; border-bottom: 1px solid var(--glass-border); gap: 2px; }
+    .nav.navcollapse .nav-links.open a { padding: 0.8rem 0; font-size: 1rem; }
     /* Tablets (incl. iPad Pro 11" landscape 1194) and narrower → clean vertical menu */
     @media (max-width: 1200px) {
       .nav-links { display: none; }
@@ -824,20 +823,39 @@
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('nav-links');
   hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  // Content-aware nav collapse: switch to the hamburger whenever the inline links
+  // don't fit the row (varies by language and screen width), not at a fixed breakpoint.
+  function fitNav() {
+    const nav = document.getElementById('nav'); if (!nav) return;
+    const inner = nav.querySelector('.nav-inner');
+    nav.classList.remove('navcollapse');
+    if (window.innerWidth > 1200 && inner.scrollWidth > inner.clientWidth + 1) {
+      nav.classList.add('navcollapse');
+    }
+  }
+  window.addEventListener('resize', fitNav, { passive: true });
+  window.addEventListener('load', fitNav);
+  if (typeof setLang === 'function') { const _sl = setLang; setLang = function (l) { _sl(l); setTimeout(fitNav, 30); }; }
+  fitNav();
   navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
 
   // ── Active Nav ───────────────────────────────
   const sections = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
+  function updateActiveNav() {
+    // Probe a line just below the fixed nav; the last section whose top has
+    // crossed it is the one being viewed (robust vs offsetTop + padding quirks).
+    const probe = 100;
     let current = '';
-    sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id'); });
-    // If scrolled to bottom of page, highlight the last section (Contact)
+    sections.forEach(sec => { if (sec.getBoundingClientRect().top <= probe) current = sec.getAttribute('id'); });
     if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
       current = sections[sections.length - 1].getAttribute('id');
     }
     navAnchors.forEach(a => { a.classList.remove('active'); if (a.getAttribute('href') === '#' + current) a.classList.add('active'); });
-  });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
 
   // ── JARVIS HUD Page Transition ─────────────────────────
   const overlay = document.getElementById('page-overlay');

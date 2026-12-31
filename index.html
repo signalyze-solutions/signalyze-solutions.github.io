@@ -250,11 +250,22 @@
     .footer-links a:hover { color: var(--teal); }
     .footer-links .sep { margin: 0 0.5rem; opacity: 0.4; }
     /* ── Responsive ─────────────────────────── */
-    @media (max-width: 900px) {
+    /* Compact the desktop nav on in-between widths (small laptops / large tablets)
+       so longer languages (FR/ZH) never overflow (verified fits FR at 1366 & 1440) */
+    @media (min-width: 1201px) and (max-width: 1400px) {
+      .nav-inner { padding: 0 1.5rem; }
+      .nav-links { gap: 2px; }
+      .nav-links a { padding: 0.5rem 0.5rem; font-size: 0.75rem; }
+      .nav-right { gap: 0.5rem; }
+      .lang-btn { padding: 3px 7px; font-size: 0.68rem; }
+      .nav-cta { padding: 0.5rem 0.95rem; font-size: 0.74rem; }
+    }
+    /* Tablets (incl. iPad Pro 11" landscape 1194) and narrower → clean vertical menu */
+    @media (max-width: 1200px) {
       .nav-links { display: none; }
       .nav-cta.desktop { display: none; }
       .hamburger { display: flex; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: rgba(18, 25, 35, 0.97); backdrop-filter: blur(20px); padding: 1rem 2rem 2rem; border-bottom: 1px solid var(--glass-border); }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: rgba(18, 25, 35, 0.97); backdrop-filter: blur(20px); padding: 1rem 2rem 2rem; border-bottom: 1px solid var(--glass-border); gap: 2px; }
       .nav-links.open a { padding: 0.8rem 0; font-size: 1rem; }
       .what-we-do-grid, .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .about-photo { width: 220px; height: 220px; margin: 0 auto; }

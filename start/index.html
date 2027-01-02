@@ -1,16 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signalyzé Solutions — Start a Conversation</title>
+<meta name="description" content="Start a conversation with Signalyzé Solutions. Book a 15-minute call for a Profit Teardown, or ask about any analytics service. English and Spanish.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--teal:#1CA7A2;--teal2:#24c9c3;--navy:#141E2B;--navy2:#1a2538;--surface:#0f1722;--gold:#CDA434;--text:#F3F4F6;--dim:#9CA3AF;--line:#2a3654;--card:#141E2B}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--surface);color:var(--text);font-family:'Inter',-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5;padding:18px}
 .wrap{max-width:620px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
+.topbar a.back{color:#1CA7A2;text-decoration:none;font-size:13px;font-weight:600}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.lang button{background:transparent;border:none;color:var(--dim);font:inherit;font-size:12px;font-weight:700;padding:6px 11px;cursor:pointer}
+.lang button.on{background:rgba(28,167,162,.16);color:var(--teal2)}
 .hd{background:linear-gradient(135deg,var(--navy),#1d2b3d);padding:26px 26px;border-radius:12px 12px 0 0}
 .hd .nm{font-size:22px;font-weight:800}.hd .sl{color:var(--teal);font-size:13px;margin-top:4px}
 .bar{height:5px;background:linear-gradient(90deg,var(--teal),var(--gold))}
 .bd{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;padding:28px 26px}
+.offerbadge{display:none;background:rgba(205,164,52,.14);border:1px solid rgba(205,164,52,.5);color:var(--gold);font-size:12px;font-weight:700;border-radius:20px;padding:5px 12px;margin-bottom:12px}
 h1{font-size:23px;font-weight:800;margin-bottom:6px}.lede{color:var(--dim);font-size:14px;margin-bottom:22px}
 label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+.hint{color:#6B7280;font-weight:400}
 .req{color:var(--gold)}
 input,select,textarea{width:100%;background:#0e1620;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:15px;padding:11px 13px;font-family:inherit}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
@@ -20,11 +28,15 @@ textarea{min-height:88px;resize:vertical}
 .chip input{position:absolute;opacity:0;width:0;height:0}
 .chip span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer;color:var(--dim);user-select:none}
 .chip input:checked+span{background:rgba(28,167,162,.16);border-color:var(--teal);color:var(--teal2)}
-.radios{display:flex;gap:12px;margin-top:6px}
-.radio{flex:1}
+.chip.feat span{border-color:rgba(205,164,52,.55);color:var(--gold)}
+.chip.feat input:checked+span{background:var(--gold);border-color:var(--gold);color:#05231f;font-weight:700}
+.chip.feat input:checked+span::before{content:"\2713 ";font-weight:800}
+.radios{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.radio{flex:1;min-width:120px;position:relative}
 .radio input{position:absolute;opacity:0}
-.radio span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font-weight:600;font-size:14px;color:var(--dim)}
+.radio span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:13px;cursor:pointer;font-weight:600;font-size:14px;color:var(--dim)}
 .radio input:checked+span{background:rgba(28,167,162,.16);border-color:var(--teal);color:var(--teal2)}
+.opt{color:#6B7280;font-weight:400;font-size:12px}
 .btn{width:100%;margin-top:24px;background:var(--teal);color:#05231f;border:none;border-radius:10px;padding:15px;font-size:16px;font-weight:800;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:default}
 .ft{color:#6B7280;font-size:11px;margin-top:16px;text-align:center}
@@ -33,49 +45,155 @@ textarea{min-height:88px;resize:vertical}
 .err{color:#f0808a;font-size:13px;margin-top:10px;display:none}
 </style></head>
 <body><div class="wrap">
-<div style="margin-bottom:10px;"><a href="/" style="color:#1CA7A2;text-decoration:none;font-size:13px;font-weight:600;">&larr; Back to Signalyz&eacute; Solutions</a></div>
-<div class="hd"><a href="/" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;"><img src="/favicon-192.png" alt="Signalyz&eacute; Solutions" style="height:42px;width:42px;flex:0 0 auto;"><div><div class="nm">Signalyz&eacute; Solutions</div><div class="sl">Analyze. Certify. Simplify.</div></div></a></div>
+<div class="topbar">
+  <a class="back" href="/" data-i18n="back">&larr; Back to Signalyzé Solutions</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="enBtn" class="on" onclick="setLang('en')">EN</button><button type="button" id="esBtn" onclick="setLang('es')">ES</button></div>
+</div>
+<div class="hd"><a href="/" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;"><img src="/favicon-192.png" alt="Signalyzé Solutions" style="height:42px;width:42px;flex:0 0 auto;"><div><div class="nm">Signalyzé Solutions</div><div class="sl">Analyze. Certify. Simplify.</div></div></a></div>
 <div class="bar"></div>
 <div class="bd">
 <div id="formWrap">
-<h1>Let's turn your numbers into decisions.</h1>
-<div class="lede">Tell us a little about your business and what you're trying to figure out. We'll follow up to scope the right diagnostic — standard or custom.</div>
+<div class="offerbadge" id="offerBadge" data-i18n="offerBadge">Profit Teardown · $750 pilot</div>
+<h1 id="h1" data-i18n="h1">Let's turn your numbers into decisions.</h1>
+<div class="lede" id="lede" data-i18n="lede">Tell us a little about your business and what you're trying to figure out. We'll follow up to scope the right fit.</div>
 <form id="f">
-<label>Full name <span class="req">*</span></label><input name="name" required>
-<label>Company <span class="req">*</span></label><input name="company" required>
-<label>Work email <span class="req">*</span></label><input name="email" type="email" required>
-<label>Phone</label><input name="phone" type="tel" placeholder="Needed if you'd like a call">
-<label>Industry</label>
-<select name="industry"><option value="">Select…</option><option>Hospitality</option><option>Healthcare</option><option>Logistics / Supply Chain</option><option>Professional Services</option><option>Retail / E-commerce</option><option>Manufacturing</option><option>Technology / SaaS</option><option>Other</option></select>
-<label>What are you interested in? <span style="color:#6B7280;font-weight:400">(select any)</span></label>
-<div class="chips">
-<label class="chip"><input type="checkbox" name="interests" value="Financial Health Scan"><span>Financial Health Scan</span></label>
-<label class="chip"><input type="checkbox" name="interests" value="Sales Pipeline Audit"><span>Sales Pipeline Audit</span></label>
-<label class="chip"><input type="checkbox" name="interests" value="Ops Efficiency Review"><span>Ops Efficiency Review</span></label>
-<label class="chip"><input type="checkbox" name="interests" value="Industry Diagnostic"><span>Industry Diagnostic</span></label>
-<label class="chip"><input type="checkbox" name="interests" value="Full Business Diagnostic"><span>Full Business Diagnostic</span></label>
-<label class="chip"><input type="checkbox" name="interests" value="Monthly Retainer"><span>Monthly Retainer</span></label>
-<label class="chip"><input type="checkbox" name="interests" value="Interactive Dashboard"><span>Interactive Dashboard</span></label>
-<label class="chip"><input type="checkbox" name="interests" value="Not sure / Custom"><span>Not sure / Custom</span></label>
-</div>
-<label>What are you hoping to figure out?</label><textarea name="challenge" placeholder="e.g. where margin is leaking, why deals stall, where ops bottlenecks are…"></textarea>
-<label>How would you like us to follow up? <span class="req">*</span></label>
-<div class="radios">
-<label class="radio"><input type="radio" name="preference" value="call" required><span>📞 A quick call</span></label>
-<label class="radio"><input type="radio" name="preference" value="email"><span>✉️ By email</span></label>
-</div>
-<button class="btn" id="sb" type="submit">Send</button>
-<div class="err" id="er">Something went wrong — please try again or email support@signalyzesolutions.com.</div>
+<label data-i18n="lblName">Full name <span class="req">*</span></label><input name="name" required>
+<label data-i18n="lblCompany">Company <span class="req">*</span></label><input name="company" required>
+<label data-i18n="lblEmail">Work email <span class="req">*</span></label><input name="email" type="email" required>
+<label data-i18n="lblPhone">Phone <span class="hint" data-i18n="phoneHint">(needed if you'd like a call)</span></label><input name="phone" type="tel">
+<label data-i18n="lblIndustry">Industry</label>
+<select name="industry" id="industry"></select>
+<label data-i18n="lblInterests">What are you interested in? <span class="opt" data-i18n="selectAny">(select any)</span></label>
+<div class="chips" id="interests"></div>
+<label data-i18n="lblChallenge">What are you hoping to figure out?</label>
+<textarea name="challenge" data-i18n-ph="challengePh" placeholder="e.g. which jobs are losing money, where margin leaks, why deals stall…"></textarea>
+
+<div style="margin-top:22px;border-top:1px solid var(--line);padding-top:6px"></div>
+<label data-i18n="lblQualify">A few quick optionals — they help us prep faster <span class="opt" data-i18n="optional">(optional)</span></label>
+<label style="margin-top:10px" data-i18n="lblRevenue">Yearly revenue</label>
+<div class="radios" id="revenue"></div>
+<label data-i18n="lblSoftware">Job software you use</label>
+<div class="radios" id="software"></div>
+<label data-i18n="lblQuickbooks">Use QuickBooks?</label>
+<div class="radios" id="quickbooks"></div>
+
+<div style="margin-top:22px;border-top:1px solid var(--line);padding-top:6px"></div>
+<label data-i18n="lblFollow">How would you like us to follow up? <span class="req">*</span></label>
+<div class="radios" id="preference"></div>
+<label data-i18n="lblPrefLang">Reply to me in</label>
+<div class="radios" id="prefLang"></div>
+
+<button class="btn" id="sb" type="submit" data-i18n="send">Send — and we'll set up your 15-minute call</button>
+<div class="err" id="er" data-i18n="errMsg">Something went wrong — please try again or email support@signalyzesolutions.com.</div>
 </form>
 </div>
-<div class="ok" id="ok"><div class="big">✓</div><h2>Thank you — we've got it.</h2><p>We'll be in touch shortly to scope the right fit for your business.</p></div>
-<div class="ft">Signalyz&eacute; Solutions LLC &middot; Your information is kept confidential.</div>
+<div class="ok" id="ok"><div class="big">✓</div><h2 data-i18n="okTitle">Thank you — we've got it.</h2><p id="okMsg" data-i18n="okMsg">We'll reply within 1 business day to set up your 15-minute call.</p></div>
+<div class="ft" data-i18n="confidential">Signalyzé Solutions LLC · Your information is kept confidential.</div>
 </div></div>
 <script>
-var f=document.getElementById('f'),sb=document.getElementById('sb'),er=document.getElementById('er');
-f.addEventListener('submit',function(e){e.preventDefault();er.style.display='none';sb.disabled=true;sb.textContent='Sending…';
-var fd=new FormData(f),o={interests:[]};fd.forEach(function(v,k){if(k==='interests')o.interests.push(v);else o[k]=v;});
-fetch('https://n8n.srv1633898.hstgr.cloud/webhook/lead-form-submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)})
-.then(function(r){if(!r.ok)throw 0;document.getElementById('formWrap').style.display='none';document.getElementById('ok').style.display='block';window.scrollTo(0,0);})
-.catch(function(){er.style.display='block';sb.disabled=false;sb.textContent='Send';});});
+var DICT={
+ en:{back:"← Back to Signalyzé Solutions",offerBadge:"Profit Teardown · $750 pilot",
+   h1:"Let's turn your numbers into decisions.",lede:"Tell us a little about your business and what you're trying to figure out. We'll follow up to scope the right fit.",
+   h1_teardown:"Find the jobs that are losing you money.",lede_teardown:"You're here about the Profit Teardown ($750 pilot). Tell us a bit about your business and we'll set up a quick 15-minute call to get started.",
+   lblName:'Full name <span class="req">*</span>',lblCompany:'Company <span class="req">*</span>',lblEmail:'Work email <span class="req">*</span>',
+   lblPhone:'Phone <span class="hint">(needed if you&rsquo;d like a call)</span>',phoneHint:"(needed if you'd like a call)",
+   lblIndustry:"Industry",lblInterests:'What are you interested in? <span class="opt">(select any)</span>',selectAny:"(select any)",
+   lblChallenge:"What are you hoping to figure out?",challengePh:"e.g. which jobs are losing money, where margin leaks, why deals stall…",
+   lblQualify:'A few quick optionals — they help us prep faster <span class="opt">(optional)</span>',optional:"(optional)",
+   lblRevenue:"Yearly revenue",lblSoftware:"Job software you use",lblQuickbooks:"Use QuickBooks?",
+   lblFollow:'How would you like us to follow up? <span class="req">*</span>',lblPrefLang:"Reply to me in",
+   send:"Send — and we'll set up your 15-minute call",sending:"Sending…",
+   errMsg:"Something went wrong — please try again or email support@signalyzesolutions.com.",
+   okTitle:"Thank you — we've got it.",okMsg:"We'll reply within 1 business day to set up your 15-minute call.",
+   confidential:"Signalyzé Solutions LLC · Your information is kept confidential.",
+   industries:["Select…","HVAC","Plumbing","Electrical","Roofing","Remodeling","General Contracting","Hospitality","Healthcare","Logistics / Supply Chain","Professional Services","Retail / E-commerce","Manufacturing","Technology / SaaS","Other"],
+   interests:["Profit Teardown ($750 pilot)","One-time diagnostic — from $2,500","Monthly retainer — from $1,500/mo","Not sure / Custom"],
+   revenue:["Under $1M","$1M–$5M","Over $5M"],software:["Jobber","Housecall Pro","ServiceTitan","Other","None"],
+   quickbooks:["Yes","No"],pref:["📞 A quick call","✉️ By email"],prefLang:["English","Spanish"]},
+ es:{back:"← Volver a Signalyzé Solutions",offerBadge:"Profit Teardown · piloto $750",
+   h1:"Convierta sus números en decisiones.",lede:"Cuéntenos un poco sobre su negocio y qué quiere averiguar. Le daremos seguimiento para definir la mejor opción.",
+   h1_teardown:"Descubra qué trabajos le están costando dinero.",lede_teardown:"Está aquí por el Profit Teardown (piloto de $750). Cuéntenos un poco sobre su negocio y coordinaremos una llamada rápida de 15 minutos para empezar.",
+   lblName:'Nombre completo <span class="req">*</span>',lblCompany:'Empresa <span class="req">*</span>',lblEmail:'Correo de trabajo <span class="req">*</span>',
+   lblPhone:'Teléfono <span class="hint">(necesario si desea una llamada)</span>',phoneHint:"(necesario si desea una llamada)",
+   lblIndustry:"Industria",lblInterests:'¿Qué le interesa? <span class="opt">(elija los que quiera)</span>',selectAny:"(elija los que quiera)",
+   lblChallenge:"¿Qué le gustaría averiguar?",challengePh:"p. ej. qué trabajos pierden dinero, dónde se fuga el margen, por qué se estancan las ventas…",
+   lblQualify:'Unos datos opcionales — nos ayudan a preparar más rápido <span class="opt">(opcional)</span>',optional:"(opcional)",
+   lblRevenue:"Ingresos anuales",lblSoftware:"Software de trabajos que usa",lblQuickbooks:"¿Usa QuickBooks?",
+   lblFollow:'¿Cómo prefiere que le demos seguimiento? <span class="req">*</span>',lblPrefLang:"Respóndanme en",
+   send:"Enviar — y coordinamos su llamada de 15 minutos",sending:"Enviando…",
+   errMsg:"Algo salió mal — intente de nuevo o escriba a support@signalyzesolutions.com.",
+   okTitle:"Gracias — lo recibimos.",okMsg:"Le responderemos en un día hábil para coordinar su llamada de 15 minutos.",
+   confidential:"Signalyzé Solutions LLC · Su información se mantiene confidencial.",
+   industries:["Seleccione…","Climatización (HVAC)","Plomería","Electricidad","Techado","Remodelación","Contratista general","Hostelería","Salud","Logística / Cadena de suministro","Servicios profesionales","Comercio / E-commerce","Manufactura","Tecnología / SaaS","Otro"],
+   interests:["Profit Teardown (piloto $750)","Diagnóstico único — desde $2,500","Retención mensual — desde $1,500/mes","No estoy seguro / Personalizado"],
+   revenue:["Menos de $1M","$1M–$5M","Más de $5M"],software:["Jobber","Housecall Pro","ServiceTitan","Otro","Ninguno"],
+   quickbooks:["Sí","No"],pref:["📞 Una llamada","✉️ Por correo"],prefLang:["Inglés","Español"]}
+};
+// canonical (English) values sent to the backend, regardless of UI language
+var VALS={
+ industries:["","HVAC","Plumbing","Electrical","Roofing","Remodeling","General Contracting","Hospitality","Healthcare","Logistics / Supply Chain","Professional Services","Retail / E-commerce","Manufacturing","Technology / SaaS","Other"],
+ interests:["Profit Teardown ($750 pilot)","One-time diagnostic (from $2,500)","Monthly retainer (from $1,500/mo)","Not sure / Custom"],
+ revenue:["Under $1M","$1M-$5M","Over $5M"],software:["Jobber","Housecall Pro","ServiceTitan","Other","None"],
+ quickbooks:["Yes","No"],pref:["call","email"],prefLang:["English","Spanish"]
+};
+var params=new URLSearchParams(location.search);
+var isTeardown=(params.get('offer')||'').toLowerCase()==='teardown';
+function q(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[<>]/g,'');}
+
+function buildOptions(lang){
+ var d=DICT[lang];
+ // industry select
+ var sel=q('industry'); sel.innerHTML='';
+ d.industries.forEach(function(lbl,i){var o=document.createElement('option');o.value=VALS.industries[i];o.textContent=lbl;sel.appendChild(o);});
+ // interests chips (first = featured Profit Teardown)
+ var ic=q('interests'); ic.innerHTML='';
+ d.interests.forEach(function(lbl,i){
+   var wrap=document.createElement('label');wrap.className='chip'+(i===0?' feat':'');
+   wrap.innerHTML='<input type="checkbox" name="interests" value="'+esc(VALS.interests[i])+'"><span>'+esc(lbl)+'</span>';
+   ic.appendChild(wrap);
+ });
+ // radio groups helper
+ function radios(host,labels,vals,name){
+   var h=q(host);h.innerHTML='';
+   labels.forEach(function(lbl,i){var w=document.createElement('label');w.className='radio';
+     w.innerHTML='<input type="radio" name="'+name+'" value="'+esc(vals[i])+'"><span>'+esc(lbl)+'</span>';h.appendChild(w);});
+ }
+ radios('revenue',d.revenue,VALS.revenue,'revenue');
+ radios('software',d.software,VALS.software,'software');
+ radios('quickbooks',d.quickbooks,VALS.quickbooks,'quickbooks');
+ radios('preference',d.pref,VALS.pref,'preference');
+ radios('prefLang',d.prefLang,VALS.prefLang,'prefLanguage');
+ q('preference').querySelector('input').setAttribute('required','required');
+ // (offer=teardown is tracked in the payload only — no preselect, no top badge)
+ // default preferred language radio to UI language
+ var plv=(lang==='es')?'Spanish':'English';
+ var plr=q('prefLang').querySelector('input[value="'+plv+'"]'); if(plr) plr.checked=true;
+}
+
+function setLang(lang){
+ if(!DICT[lang]) lang='en';
+ localStorage.setItem('slz_lang',lang);
+ document.documentElement.lang=lang;
+ q('enBtn').className=lang==='en'?'on':''; q('esBtn').className=lang==='es'?'on':'';
+ var d=DICT[lang];
+ document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n'); if(d[k]!=null) el.innerHTML=d[k];});
+ document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph'); if(d[k]!=null) el.placeholder=d[k];});
+ buildOptions(lang);
+}
+// initial language: ?lang=, saved choice, else browser
+var initLang=(params.get('lang')||localStorage.getItem('slz_lang')||(navigator.language||'en').slice(0,2)).toLowerCase();
+setLang(initLang==='es'?'es':'en');
+
+var f=q('f'),sb=q('sb'),er=q('er');
+f.addEventListener('submit',function(e){e.preventDefault();er.style.display='none';
+ var lang=document.documentElement.lang;sb.disabled=true;sb.textContent=DICT[lang].sending;
+ var fd=new FormData(f),o={interests:[]};
+ fd.forEach(function(v,k){if(k==='interests')o.interests.push(v);else o[k]=v;});
+ o.offer=isTeardown?'teardown':(params.get('offer')||'');
+ o.form_language=lang; o.source_url=location.href;
+ fetch('https://n8n.srv1633898.hstgr.cloud/webhook/lead-form-submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)})
+ .then(function(r){if(!r.ok)throw 0;q('formWrap').style.display='none';q('ok').style.display='block';window.scrollTo(0,0);})
+ .catch(function(){er.style.display='block';sb.disabled=false;sb.textContent=DICT[lang].send;});
+});
 </script></body></html>
